@@ -20,7 +20,7 @@ function publicUrl(): string {
   if (typeof window === 'undefined') return EVENT_URL;
   const { origin, hostname } = window.location;
   const local = hostname === 'localhost' || hostname.endsWith('.localhost') || /^(127\.|10\.|192\.168\.|0\.0\.0\.0|\[::1\])/.test(hostname);
-  return local ? EVENT_URL : origin;
+  return local ? EVENT_URL : `${origin}${import.meta.env.BASE_URL}`.replace(/\/$/, '');
 }
 
 const W = 1080;
@@ -30,7 +30,7 @@ const CARD = { x: 110, y: 120, w: 860, h: 1110 };
 export function PopoProfileCard({ penguin }: { penguin: PenguinConfig }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [exporting, setExporting] = useState(false);
-  const appIcon = useDataUrl('/brand/app-icon-192.png');
+  const appIcon = useDataUrl(`${import.meta.env.BASE_URL}brand/app-icon-192.png`);
   const origin = publicUrl();
   const host = origin.replace(/^https?:\/\/(www\.)?/, '');
 

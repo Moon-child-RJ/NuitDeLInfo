@@ -44,7 +44,7 @@ const JAZZ_PROGRESSION: JazzChord[] = [
 const midiToHz = (note: number) => 440 * Math.pow(2, (note - 69) / 12);
 
 // Rooftop : morceau Bongololo joue en boucle (fichier dans public/audio).
-const ROOFTOP_TRACK_URL = '/audio/bongololo.mp3';
+const ROOFTOP_TRACK_URL = `${import.meta.env.BASE_URL}audio/bongololo.mp3`;
 
 class AudioEngine {
   private ctx: AudioContext | null = null;

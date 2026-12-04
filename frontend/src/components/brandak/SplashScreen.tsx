@@ -48,7 +48,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <div className={`splash ${leaving ? 'is-leaving' : ''}`} role="status" aria-live="polite" aria-label={`Boss Time : ${status}`}>
-      <img className="splash__art" src="/brand/splash.jpg" alt="" aria-hidden="true" />
+      <img className="splash__art" src={`${import.meta.env.BASE_URL}brand/splash.jpg`} alt="" aria-hidden="true" />
       <div className="splash__content">
         <h1 className="splash__name">Boss Time</h1>
         <p className="splash__tag">Le Musée des Réussites de l'Humanité</p>

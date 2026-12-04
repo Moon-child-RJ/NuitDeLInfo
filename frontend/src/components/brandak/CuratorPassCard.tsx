@@ -45,7 +45,7 @@ export function CuratorPassCard(props: CuratorPassCardProps) {
   const { username, visitorId, penguin, doorsExplored, totalDoors, anomaliesFound, totalAnomalies, lucidity } = props;
   const svgRef = useRef<SVGSVGElement>(null);
   const [exporting, setExporting] = useState(false);
-  const appIcon = useDataUrl('/brand/app-icon-192.png');
+  const appIcon = useDataUrl(`${import.meta.env.BASE_URL}brand/app-icon-192.png`);
 
   const passNumber = useMemo(() => {
     const seed = `${visitorId ?? username}|${doorsExplored}|${anomaliesFound}`;
@@ -60,7 +60,7 @@ export function CuratorPassCard(props: CuratorPassCardProps) {
       d: String(doorsExplored),
       a: String(anomaliesFound),
     });
-    return `${origin}/?${payload.toString()}`;
+    return `${origin}${import.meta.env.BASE_URL}?${payload.toString()}`;
   }, [passNumber, username, doorsExplored, anomaliesFound]);
 
   const rank = rankFor(doorsExplored, totalDoors);

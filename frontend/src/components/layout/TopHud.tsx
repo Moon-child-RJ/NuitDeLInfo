@@ -48,7 +48,7 @@ export function TopHud() {
   return (
     <header className={`hud ${ui.glitched ? 'hud--glitched' : ''}`}>
       <button className="hud__brand" onClick={() => go({ name: 'hall' })} aria-label="Retour au hall">
-        <img className="hud__brand-icon" src="/brand/app-icon-192.png" alt="" width={30} height={30} />
+        <img className="hud__brand-icon" src={`${import.meta.env.BASE_URL}brand/app-icon-192.png`} alt="" width={30} height={30} />
         <span className="hud__brand-text">
           Boss <em>Time</em>
         </span>

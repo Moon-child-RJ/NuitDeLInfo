@@ -36,7 +36,7 @@ export function OnboardingScreen({ penguin, onComplete }: OnboardingScreenProps)
     <div className="onboarding">
       <div className="scenery" aria-hidden="true"><MuseumBackdrop /></div>
       <div className="onboarding__brand">
-        <img className="onboarding__logo" src="/brand/app-icon-192.png" alt="" width={44} height={44} />
+        <img className="onboarding__logo" src={`${import.meta.env.BASE_URL}brand/app-icon-192.png`} alt="" width={44} height={44} />
         <div>
           <strong>Boss Time</strong>
           <span className="onboarding__tagline">Le Musée des Réussites de l'Humanité</span>

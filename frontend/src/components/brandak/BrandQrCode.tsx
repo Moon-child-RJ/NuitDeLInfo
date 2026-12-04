@@ -8,7 +8,7 @@ import QRCode from 'qrcode';
    ===================================================================== */
 
 export const BRAND_NAVY = '#172751';
-const MOON_LOGO = '/brand/moon-logo.png';
+const MOON_LOGO = `${import.meta.env.BASE_URL}brand/moon-logo.png`;
 const LOGO_RATIO = 138 / 170;
 
 /** Convertit une image en data URL pour qu'elle survive a l'export SVG -> PNG. */
